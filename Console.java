@@ -2,12 +2,15 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Console {
+    Scanner scanner = new Scanner(System.in);
+
     public static float readInput(String prompt) {
         System.out.print(prompt);
-        return scanner.nextFloat();
+        input = scanner.nextFloat();
+        return input;
     }
 
-    public static float readInput(String prompt, int lowLimit, int highLimit) {
+    public static int handleInt(String prompt, int lowLimit, int highLimit, String errorMessage) {
         while (true) {
             System.out.print(prompt);
 
@@ -20,10 +23,30 @@ public class Console {
                 System.out.print(errorMessage);
             } catch (InputMismatchException e) {
                 System.out.println("Nederīga ievade. Lūdzu, ievadiet skaitli.");
-                scanner.next(); // Consume the invalid input
+                scanner.next();
             }
         }
 
-        return input;
+        return (int) input;
+    }
+
+    public static float handleFloat(String prompt, int lowLimit, int highLimit, String errorMessage) {
+        while (true) {
+            System.out.print(prompt);
+
+            try {
+                input = scanner.nextFloat();
+
+                if (input >= highLimit && input <= lowLimit)
+                    break;
+
+                System.out.print(errorMessage);
+            } catch (InputMismatchException e) {
+                System.out.println("Nederīga ievade. Lūdzu, ievadiet skaitli.");
+                scanner.next();
+            }
+        }
+
+        return (float) input;
     }
 }

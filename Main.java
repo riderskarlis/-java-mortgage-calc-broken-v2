@@ -3,15 +3,15 @@ public class Main {
         while (true) {
             System.out.print("|===> Hipotekārā kredīta kalkulators <===|\n");
 
-            int totalCreditSum = Console.readInput(
+            int totalCreditSum = Console.handleInt(
                 "Ievadiet kredīta summu: ", 1_000, 1_000_000, "Kredīta summai jābūt robežās no 1'000 līdz 1'000'000\n"
             );
 
-            float yearlyPercentageRate =  Console.readInput(
+            float yearlyPercentageRate =  Console.handleFloat(
                 "Ievadiet gada procentu likmi: ", 0, 30, "Procentu likmei jābūt robežās no 0 līdz 30\n"
             );
 
-            int years = Console.readInput(
+            int years = Console.handleInt(
                 "Ievadiet periodu gados: ", 1, 30, "Periodam jābūt robežās no 1 līdz 30\n"
             );
 
